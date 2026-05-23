@@ -1,0 +1,65 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
+
+model TravelPackage {
+  id             String   @id @default(cuid())
+  title          String
+  description    String
+  price          Decimal  @db.Decimal(10, 2)
+  duration       String
+  destinations   String[]
+  inclusions     String[]
+  imageUrl       String?
+  whatsappNumber String
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model TravelPlace {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  imageUrl    String?
+  isPopular   Boolean  @default(false)
+  category    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model TaxiRoute {
+  id          String   @id @default(cuid())
+  from        String
+  to          String
+  price       Decimal  @db.Decimal(10, 2)
+  vehicleType String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  authorName String
+  rating     Int
+  comment    String
+  photoUrls  String[]
+  isApproved Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
